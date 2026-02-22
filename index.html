@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAJO — Portfolio</title>
+
+  <!-- Adobe Fonts project -->
+  <link rel="stylesheet" href="https://use.typekit.net/amk3cxx.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="prestart">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="brand-mini">
+      <img src="L.png" alt="L" />
+      <img src="brandtriangle.png" alt="A" />
+      <img src="J.png" alt="J" />
+      <img src="brandcircle.png" alt="O" />
+    </a>
+
+    <div class="nav-center">
+      <a href="#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="portfoliowebsite/contact.html">Contact</a>
+    </div>
+
+    <div class="nav-right">
+      <a class="pill" href="mailto:josyula.lasyapriya@gmail.com">Email Me</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-hidden="true">
+    <div class="hero-inner">
+      <h1>Hi! My name is Lasya and I love Jalapeño Chips!</h1>
+      <p>Take a look at my work below :)</p>
+    </div>
+  </section>
+
+  <!-- Canvas + Start -->
+  <button id="startBtn" aria-label="Start animation"></button>
+  <canvas id="scene" aria-label="LAJO splash animation"></canvas>
+
+  <!-- Helper bubbles (cursor-follow) -->
+  <div id="cursorHint" class="bubble" role="status" aria-live="polite">click the letters!</div>
+  <div id="dragHint" class="bubble" role="status" aria-live="polite" style="display:none;">Drag the shapes to play</div>
+
+<!-- WORK -->
+<main>
+  <div class="spacer" aria-hidden="true"></div>
+  <section id="work" class="section reveal">
+    <div class="grid">
+
+      <a class="card" href="oracle.html" aria-label="Open: The Oracle case study">
+        <div class="thumb"></div>
+        <div class="meta">
+          <h3>The Oracle</h3>
+          <p>Brand identity + interactive launch page.</p>
+        </div>
+      </a>
+
+      <a class="card" href="indian-elephants.html" aria-label="Open: Indian Elephants case study">
+        <div class="thumb"></div>
+        <div class="meta">
+          <h3>Indian Elephants</h3>
+          <p>Conservation storytelling and visual system.</p>
+        </div>
+      </a>
+
+      <a class="card" href="connecticut-mobile-id.html" aria-label="Open: Connecticut Mobile ID case study">
+        <div class="thumb"></div>
+        <div class="meta">
+          <h3>Connecticut Mobile ID</h3>
+          <p>Mobile identification experience and rollout.</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+</main>
+  <!-- Matter.js -->
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+
+  <!-- App -->
+  <script src="app.js"></script>
+</body>
+</html>
