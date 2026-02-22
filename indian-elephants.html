@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indian Elephants — Case Study • LAJO</title>
+
+  <link rel="stylesheet" href="https://use.typekit.net/amk3cxx.css">
+
+  <style>
+    :root{
+      --bg:#ffffff; --ink:#0f0f0f; --muted:#7b7b86; --hair:#eaeaea;
+      --brand-orange:#ff914d; --brand-indigo:#3c86ff; --brand-magenta:#ff4fda; --brand-green:#bffb5a;
+      --pill-grad: linear-gradient(90deg, #ff4fda 0%, #3c86ff 50%, #bffb5a 100%);
+      --nav-h:72px;
+      --container:1120px;
+      --pane:#fff; --shadow:0 18px 44px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:""; position:fixed; left:0; right:0; top:0; height:var(--nav-h);
+      background:#fff; z-index:1; pointer-events:none;
+    }
+
+    .nav{
+      position:fixed; inset:0 0 auto 0; height:var(--nav-h);
+      display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+      padding:0 16px; background:#fff; z-index:1000;
+    }
+    .nav::after{
+      content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg, #ff914d 0%, #ff4fda 33%, #3c86ff 66%, #bffb5a 100%);
+      pointer-events:none;
+    }
+    .brand-mini{ display:flex; align-items:center; gap:6px; justify-self:start }
+    .brand-mini img{ height:52px; display:block }
+    .nav-center{ display:flex; gap:40px; justify-self:center; align-items:center; font-weight:600; letter-spacing:.1px }
+    .nav-center a{ color:#111; text-decoration:none; padding:10px 6px; border-radius:8px }
+    .nav-center a:hover{ background:#f7f7f7 }
+    .nav-right{ justify-self:end }
+    .pill{
+      display:inline-flex; align-items:center; justify-content:center;
+      height:40px; padding:0 14px; color:#fff; border-radius:999px;
+      background:var(--pill-grad); text-decoration:none; font-weight:700;
+      box-shadow:0 6px 14px rgba(0,0,0,.12);
+    }
+
+    .case-hero{
+      position:relative;
+      min-height:100vh;
+      padding-top:calc(var(--nav-h) + 12vh);
+      padding-bottom:12vh;
+      overflow:hidden;
+      isolation:isolate;
+      color:#fff;
+      background: linear-gradient(135deg, #1b2a1b 0%, #2d4a2d 40%, #3a5c3a 70%, #4a6741 100%);
+    }
+    .case-hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.2) 55%, rgba(0,0,0,.35));
+      z-index:1;
+    }
+    .wrap{ width:min(var(--container), 92vw); margin:0 auto; }
+
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+      background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.25);
+      color:#f2f2f2; padding:8px 12px; border-radius:999px;
+    }
+    .case-hero h1{
+      margin:14px 0 10px;
+      font-family:"freightdispcmp-pro", serif;
+      font-weight:700; font-style:italic;
+      font-size:clamp(44px, 7vw, 92px);
+      line-height:1.02; letter-spacing:.01em;
+    }
+    .lede{
+      margin:18px 0 0;
+      font-size:clamp(16px, 2vw, 20px);
+      color:#f2f2f2; line-height:1.65; max-width:68ch;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:10px 12px; margin:22px 0 0;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.35);
+      font-size:13px; color:#f5f5f5; box-shadow:0 4px 12px rgba(0,0,0,.2);
+    }
+    .chip b{ font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#d5d5d5 }
+
+    .hero-content{
+      position:relative; z-index:2;
+      opacity:0; transform:translateY(18px);
+      transition:opacity 700ms ease, transform 700ms ease;
+    }
+    .hero-content.is-visible{ opacity:1; transform:translateY(0); }
+
+    .case-content{ padding:6vh 20px 16vh; }
+    .case-section{
+      width:min(960px, 92vw); margin:0 auto;
+      padding:72px 0; border-top:1px solid var(--hair);
+    }
+    .case-section:first-child{ border-top:0; }
+    .case-section h2{
+      margin:0 0 12px;
+      font-family:"freightdispcmp-pro", serif;
+      font-weight:700; font-style:italic;
+      font-size:clamp(32px, 5vw, 64px);
+      line-height:1.05; letter-spacing:.01em;
+    }
+    @media (min-width: 980px){
+      .case-section{
+        display:grid;
+        grid-template-columns: minmax(180px, 260px) 1fr;
+        column-gap:32px; align-items:start;
+      }
+      .case-section > *:not(h2){ grid-column:2; }
+      .case-section h2{ grid-column:1; margin-top:4px; }
+    }
+    .case-section .lead{
+      margin:0 0 14px;
+      font-size:clamp(16px, 2vw, 20px);
+      line-height:1.7; color:#222; max-width:72ch;
+    }
+    .detail{ margin:0 0 12px; line-height:1.7; max-width:80ch; }
+    .media-grid{
+      display:grid; gap:18px; grid-template-columns:1fr; margin-top:18px;
+    }
+    @media (min-width:820px){
+      .media-grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+    .media-tile{
+      border:1px solid var(--hair); aspect-ratio:4/3;
+      background:#f7f7f7; overflow:hidden;
+    }
+    .media-tile img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .callout{
+      border-left:4px solid #111;
+      padding:10px 0 10px 16px;
+      font-size:clamp(18px, 2.6vw, 24px);
+      line-height:1.5; font-weight:700; margin:18px 0 0;
+    }
+    .next{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:18px; border:1px solid var(--hair); background:#fff;
+    }
+    .next a{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; text-decoration:none; color:#111; font-weight:700;
+      border:1px solid var(--hair); background:#f6f7f9;
+    }
+    .next a:hover{ background:#eee; }
+    .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" class="brand-mini">
+      <img src="L.png" alt="L" />
+      <img src="brandtriangle.png" alt="A" />
+      <img src="J.png" alt="J" />
+      <img src="brandcircle.png" alt="O" />
+    </a>
+    <div class="nav-center">
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="portfoliowebsite/contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="pill" href="mailto:josyula.lasyapriya@gmail.com">Email Me</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap hero-content">
+      <span class="kicker">Case Study</span>
+      <h1>Indian Elephants</h1>
+      <p class="lede">A conservation storytelling project and visual system built to shift perception — making the urgency of elephant conservation feel personal, immediate, and impossible to ignore.</p>
+      <div class="meta" role="list">
+        <span class="chip" role="listitem"><b>Role</b> Visual Design + Editorial</span>
+        <span class="chip" role="listitem"><b>Tools</b> Figma · Illustrator · InDesign</span>
+        <span class="chip" role="listitem"><b>Type</b> Conservation Campaign, Visual System</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-content">
+    <section class="case-section">
+      <h2>Overview</h2>
+      <p class="lead">This project builds a visual identity and storytelling framework for Indian elephant conservation — translating complex ecological data into a design language that moves people to care and act.</p>
+      <p class="detail">The system spans editorial layouts, data visualisation, and campaign materials, unified by a visual voice that balances urgency with beauty.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>The Problem</h2>
+      <p class="lead">Conservation campaigns often feel distant — dense with statistics and light on emotional resonance. The challenge was to close that gap.</p>
+      <p class="detail">People understand that elephants are endangered. They don't always feel it. The design had to bridge the knowing and the feeling.</p>
+      <p class="callout">"Make the data feel like a life, not a number."</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Visual System</h2>
+      <p class="lead">The system uses earthy, deep tones drawn from the Indian landscape — forest greens, warm ochres, and the deep grey of elephant skin — to root the campaign in place and specificity.</p>
+      <p class="detail"><strong>Typography.</strong> Serif display for emotional weight, sans-serif utility for data legibility. <strong>Illustration.</strong> Bold, flat forms that are distinctive at scale. <strong>Data design.</strong> Charts and infographics that prioritise feeling over precision.</p>
+      <div class="media-grid">
+        <div class="media-tile"></div>
+        <div class="media-tile"></div>
+        <div class="media-tile"></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Storytelling</h2>
+      <p class="lead">Each editorial spread follows a single elephant's life — range, family, threats, and survival — building empathy through specificity rather than abstraction.</p>
+      <p class="detail">The narrative arc moves from wonder to threat to possibility, ending on a note of agency rather than despair.</p>
+      <div class="media-grid">
+        <div class="media-tile"></div>
+        <div class="media-tile"></div>
+        <div class="media-tile"></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Outcome</h2>
+      <p class="lead">A complete visual system and editorial framework ready for deployment across print, digital, and campaign contexts.</p>
+      <p class="detail">The project demonstrates how conservation design can lead with beauty and emotion without sacrificing the rigour of the data beneath it.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Next Steps</h2>
+      <p class="lead">Expanding the system into interactive digital formats — data-driven scrollytelling and AR experiences that bring the elephants' world into the reader's space.</p>
+      <div class="next" style="margin-top:22px;">
+        <div>
+          <strong>See another project?</strong><br/>
+          More work below ↓
+        </div>
+        <a href="index.html#work" aria-label="Back to Work grid">← Back to Work</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            heroObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+      heroObserver.observe(heroContent);
+    }
+  </script>
+</body>
+</html>

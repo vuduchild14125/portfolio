@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FigBadge — FigBuild 2026 Digital Activation • LAJO</title>
+
+  <link rel="stylesheet" href="https://use.typekit.net/amk3cxx.css">
+
+  <style>
+    :root{
+      --bg:#ffffff; --ink:#0f0f0f; --muted:#7b7b86; --hair:#eaeaea;
+      --brand-orange:#ff914d; --brand-indigo:#3c86ff; --brand-magenta:#ff4fda; --brand-green:#bffb5a;
+      --pill-grad: linear-gradient(90deg, #ff4fda 0%, #3c86ff 50%, #bffb5a 100%);
+      --nav-h:72px;
+      --container:1120px;
+      --fig-green: #1bc47d;
+      --fig-pink: #ff40d9;
+      --fig-purple: #9747ff;
+      --fig-lime: #bfffb0;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:""; position:fixed; left:0; right:0; top:0; height:var(--nav-h);
+      background:#fff; z-index:1; pointer-events:none;
+    }
+
+    .nav{
+      position:fixed; inset:0 0 auto 0; height:var(--nav-h);
+      display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+      padding:0 16px; background:#fff; z-index:1000;
+    }
+    .nav::after{
+      content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+      background:linear-gradient(90deg, #ff914d 0%, #ff4fda 33%, #3c86ff 66%, #bffb5a 100%);
+      pointer-events:none;
+    }
+    .brand-mini{ display:flex; align-items:center; gap:6px; justify-self:start }
+    .brand-mini img{ height:52px; display:block }
+    .nav-center{ display:flex; gap:40px; justify-self:center; align-items:center; font-weight:600; letter-spacing:.1px }
+    .nav-center a{ color:#111; text-decoration:none; padding:10px 6px; border-radius:8px }
+    .nav-center a:hover{ background:#f7f7f7 }
+    .nav-right{ justify-self:end }
+    .pill{
+      display:inline-flex; align-items:center; justify-content:center;
+      height:40px; padding:0 14px; color:#fff; border-radius:999px;
+      background:var(--pill-grad); text-decoration:none; font-weight:700;
+      box-shadow:0 6px 14px rgba(0,0,0,.12);
+    }
+
+    /* ====== HERO ====== */
+    .case-hero{
+      position:relative;
+      min-height:100vh;
+      padding-top:calc(var(--nav-h) + 12vh);
+      padding-bottom:12vh;
+      overflow:hidden;
+      isolation:isolate;
+      color:#fff;
+      background:#0f0f0f;
+    }
+    /* Checker tile decoration */
+    .case-hero::before{
+      content:"";
+      position:absolute; bottom:0; right:0;
+      width:480px; height:320px;
+      background-image:
+        repeating-conic-gradient(#ff40d9 0% 25%, #9747ff 0% 50%);
+      background-size: 40px 40px;
+      opacity:.18;
+      mask-image: radial-gradient(ellipse 80% 80% at 80% 100%, black 40%, transparent 100%);
+      pointer-events:none;
+    }
+    .case-hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,0) 60%, rgba(0,0,0,.3));
+      z-index:1; pointer-events:none;
+    }
+    .wrap{ width:min(var(--container), 92vw); margin:0 auto; }
+
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+      background:var(--fig-green); color:#0f0f0f;
+      padding:7px 12px; border-radius:6px;
+    }
+    .case-hero h1{
+      margin:18px 0 10px;
+      font-family:"freightdispcmp-pro", serif;
+      font-weight:700; font-style:italic;
+      font-size:clamp(52px, 8vw, 108px);
+      line-height:1.0; letter-spacing:.01em;
+    }
+    .lede{
+      margin:18px 0 0;
+      font-size:clamp(16px, 2vw, 20px);
+      color:#ccc; line-height:1.65; max-width:68ch;
+    }
+    .meta{
+      display:flex; flex-wrap:wrap; gap:10px 12px; margin:28px 0 0;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06);
+      font-size:13px; color:#e0e0e0;
+    }
+    .chip b{ font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#888 }
+
+    .hero-content{
+      position:relative; z-index:2;
+      opacity:0; transform:translateY(18px);
+      transition:opacity 700ms ease, transform 700ms ease;
+    }
+    .hero-content.is-visible{ opacity:1; transform:translateY(0); }
+
+    /* ====== CONTENT ====== */
+    .case-content{ padding:6vh 20px 16vh; }
+    .case-section{
+      width:min(960px, 92vw); margin:0 auto;
+      padding:72px 0; border-top:1px solid var(--hair);
+    }
+    .case-section:first-child{ border-top:0; }
+    .case-section h2{
+      margin:0 0 12px;
+      font-family:"freightdispcmp-pro", serif;
+      font-weight:700; font-style:italic;
+      font-size:clamp(32px, 5vw, 64px);
+      line-height:1.05; letter-spacing:.01em;
+    }
+    @media (min-width: 980px){
+      .case-section{
+        display:grid;
+        grid-template-columns: minmax(180px, 260px) 1fr;
+        column-gap:40px; align-items:start;
+      }
+      .case-section > *:not(h2){ grid-column:2; }
+      .case-section h2{ grid-column:1; margin-top:4px; }
+    }
+    .case-section .lead{
+      margin:0 0 14px;
+      font-size:clamp(16px, 2vw, 20px);
+      line-height:1.7; color:#222; max-width:72ch;
+    }
+    .detail{ margin:0 0 12px; line-height:1.7; max-width:80ch; color:#333; }
+    .callout{
+      border-left:4px solid #111;
+      padding:10px 0 10px 16px;
+      font-size:clamp(18px, 2.6vw, 24px);
+      line-height:1.5; font-weight:700; margin:18px 0 0;
+    }
+    .media-grid{
+      display:grid; gap:18px; grid-template-columns:1fr; margin-top:18px;
+    }
+    @media (min-width:820px){
+      .media-grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+    .media-tile{
+      border:1px solid var(--hair); aspect-ratio:4/3;
+      background:#f7f7f7; overflow:hidden;
+    }
+    .media-tile img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ====== FLOW DIAGRAM ====== */
+    .flow{
+      display:flex; align-items:center; gap:0;
+      margin:24px 0; flex-wrap:wrap; gap:8px;
+    }
+    .flow-step{
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+    }
+    .flow-box{
+      padding:10px 16px; border-radius:10px;
+      font-weight:700; font-size:13px; text-align:center;
+      background:#3c86ff; color:#fff; min-width:80px;
+    }
+    .flow-box.alt{ background:#c4b5fd; color:#1a0a2e; }
+    .flow-box.out{ background:#f3f4f6; color:#111; border:1px solid var(--hair); }
+    .flow-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+    .flow-arrow{ font-size:18px; color:#bbb; align-self:center; }
+
+    /* ====== STICKER ROLL ====== */
+    .sticker-showcase{
+      margin-top:28px;
+      background:#111;
+      border-radius:16px;
+      padding:36px 32px;
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+    .sticker-showcase-label{
+      font-size:12px; font-weight:800; text-transform:uppercase;
+      letter-spacing:.14em; color:#555;
+    }
+    .sticker-roll-row{
+      display:flex; align-items:center; gap:0;
+      background:#1e1e1e;
+      border-radius:999px;
+      padding:10px 18px;
+      width:fit-content;
+      position:relative;
+    }
+    .sticker-roll-row::before{
+      content:"";
+      position:absolute; left:8px; right:8px; top:50%;
+      transform:translateY(-50%);
+      height:2px; background:rgba(255,255,255,.06);
+      border-radius:1px;
+    }
+    .sticker{
+      width:72px; height:72px;
+      border-radius:40% 60% 55% 45% / 50% 45% 55% 50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; font-size:9px; text-align:center; line-height:1.2;
+      text-transform:uppercase; letter-spacing:.05em;
+      cursor:pointer;
+      transition: transform 200ms cubic-bezier(.34,1.56,.64,1), box-shadow 200ms ease;
+      position:relative; z-index:1;
+      margin-right:-10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.4);
+      user-select:none;
+    }
+    .sticker:last-child{ margin-right:0; }
+    .sticker:hover{
+      transform: translateY(-16px) rotate(6deg) scale(1.08);
+      box-shadow: 0 12px 28px rgba(0,0,0,.5);
+      z-index:10;
+    }
+    .sticker-1yr{ background:#c4b5fd; color:#1a0a2e; }
+    .sticker-2yr{ background:#f472b6; color:#fff; }
+    .sticker-3yr{ background:#4ade80; color:#052e0f; }
+    .sticker-4yr{ background:#60a5fa; color:#0a1628; }
+    .sticker-creative{ background:#fb923c; color:#fff; }
+    .sticker-designer{ background:#818cf8; color:#fff; }
+    .sticker-dev{ background:#34d399; color:#022c22; }
+    .sticker-ambi{ background:#f9a8d4; color:#4a0020; }
+
+    .sticker-grid{
+      display:flex; gap:16px; flex-wrap:wrap;
+    }
+    .sticker-solo{
+      width:80px; height:80px;
+      border-radius:40% 60% 55% 45% / 50% 45% 55% 50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; font-size:9px; text-align:center; line-height:1.2;
+      text-transform:uppercase; letter-spacing:.05em;
+      cursor:pointer;
+      transition: transform 200ms cubic-bezier(.34,1.56,.64,1), box-shadow 200ms ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,.35);
+      user-select:none;
+    }
+    .sticker-solo:hover{
+      transform: rotate(-8deg) scale(1.12);
+      box-shadow: 0 10px 24px rgba(0,0,0,.45);
+    }
+
+    /* ====== TECH BLOCK ====== */
+    .tech-stack{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;
+    }
+    .tech-tag{
+      padding:7px 13px; border-radius:8px;
+      font-size:13px; font-weight:700;
+      background:#f3f4f6; color:#111;
+      border:1px solid var(--hair);
+    }
+    .tech-tag.highlight{
+      background:#0f0f0f; color:#fff;
+      border-color:#0f0f0f;
+    }
+
+    /* ====== CATEGORY TABLE ====== */
+    .category-list{
+      margin:16px 0 0;
+      list-style:none; padding:0;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .category-list li{
+      display:flex; align-items:baseline; gap:10px;
+      padding:10px 14px; border-radius:10px;
+      background:#f8f8f8; border:1px solid var(--hair);
+      font-size:14px; line-height:1.5;
+    }
+    .cat-tag{
+      font-weight:800; font-size:11px; text-transform:uppercase;
+      letter-spacing:.08em; white-space:nowrap;
+      padding:3px 8px; border-radius:5px;
+      background:#111; color:#fff;
+    }
+
+    .next{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:18px; border:1px solid var(--hair); background:#fff;
+    }
+    .next a{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; text-decoration:none; color:#111; font-weight:700;
+      border:1px solid var(--hair); background:#f6f7f9;
+    }
+    .next a:hover{ background:#eee; }
+    .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" class="brand-mini">
+      <img src="L.png" alt="L" />
+      <img src="brandtriangle.png" alt="A" />
+      <img src="J.png" alt="J" />
+      <img src="brandcircle.png" alt="O" />
+    </a>
+    <div class="nav-center">
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="portfoliowebsite/contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a class="pill" href="mailto:josyula.lasyapriya@gmail.com">Email Me</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="wrap hero-content">
+      <span class="kicker">FigBuild 2026 · Digital Activation</span>
+      <h1>FigBadge</h1>
+      <p class="lede">A digital badge customization experience for FigBuild 2026 — letting students anywhere in the world build, personalize, and share a FigBadge that expresses who they are and what they bring to the Figma community.</p>
+      <div class="meta" role="list">
+        <span class="chip" role="listitem"><b>Team</b> Lasya, Troy, Abby, Charlotte · @figmaatrit</span>
+        <span class="chip" role="listitem"><b>Role</b> Design + Development + Deployment</span>
+        <span class="chip" role="listitem"><b>Tools</b> Figma · Figma MCP · Claude · FigJam</span>
+        <span class="chip" role="listitem"><b>Artifact</b> Shareable 9:16 + 3:4 JPEG</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-content">
+
+    <section class="case-section">
+      <h2>Overview</h2>
+      <p class="lead">FigBadge is a digital, asynchronous space where FigBuild 2026 participants can create and customize their own conference badge — no anchor school required.</p>
+      <p class="detail">Inspired by Troy's Figma Flowers project, the team wanted to channel the same energy into something rooted in Figma's core value: <strong>building community.</strong> The result is a tool that lets anyone, anywhere, with any discipline, make something personal and share it.</p>
+      <p class="detail">Students who physically attend FigBuild can also scan their IRL badge for a parallel digital experience, bridging the on-site and remote audience into one shared artifact.</p>
+      <p class="callout">"Connect Figma's community — give everyone a fun launch point for FigBuild 2026."</p>
+    </section>
+
+    <section class="case-section">
+      <h2>User Flow</h2>
+      <p class="lead">The experience is intentionally streamlined — low barrier to entry, maximum throughput across three main sections.</p>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-label">Section 1</div>
+          <div class="flow-box">Start Screen</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-label">Section 2</div>
+          <div class="flow-box">Create / Upload</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-label"></div>
+          <div class="flow-box">Canvas</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-label">Section 3</div>
+          <div class="flow-box">Share Graphic</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-label">Output</div>
+          <div class="flow-box alt">3:4 · 9:16</div>
+        </div>
+      </div>
+      <p class="detail">The Upload path runs through an image scan — reviewing the contents of an IRL badge to pre-populate the canvas. The Create path drops the user directly into the modular canvas to build from scratch. Both paths converge at the Share step where the badge is exported as a LinkedIn grid post or an Instagram story.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>The Canvas</h2>
+      <p class="lead">The core interaction is a modular, bento-box workspace where students personalize their badge across four categories: background, border, stickers, and cord.</p>
+      <ul class="category-list">
+        <li><span class="cat-tag">Background</span> 3 patterns built from FigBuild's main brand colors — Swirly, Creative, Playful</li>
+        <li><span class="cat-tag">Border</span> 4 options referencing Figma's stroke styles — None, Dashed, Figgy, Solid</li>
+        <li><span class="cat-tag">Stickers</span> 1 per category limit across Type, Zone, About, Goals, and FigBuild sticker sets</li>
+        <li><span class="cat-tag">Cord</span> 3–4 lanyard colours tied to FigBuild's final brand concepts</li>
+        <li><span class="cat-tag">Draw</span> A freehand tool for signing your name or adding a personal mark directly on the badge</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>The Sticker Roll</h2>
+      <p class="lead">The sticker system was my primary design contribution — a set of blob-shaped, peelable stickers organized into themed rolls, built to feel tactile and playful inside the digital canvas.</p>
+      <p class="detail">The year stickers (1st–4th Year) became the anchor of the roll concept. Each sticker is a distinct color so a student can find their year instantly — and the stacked-roll format makes the selection feel like reaching for a real sticker sheet.</p>
+      <p class="detail">The full sticker library spans five categories: <strong>Type</strong> (Creative, Developer, Designer), <strong>Zone</strong>, <strong>About</strong> (pronouns, personality traits like Ambivert), <strong>Goals</strong>, and <strong>FigBuild</strong> event stickers. Each category has its own roll. One sticker per category can be applied to the badge, keeping the composition clean while still expressive.</p>
+
+      <div class="sticker-showcase" aria-label="Interactive sticker roll preview">
+        <span class="sticker-showcase-label">Year sticker roll — hover to peel</span>
+        <div class="sticker-roll-row" role="list">
+          <div class="sticker sticker-1yr" role="listitem" title="1st Year">1ST<br>YEAR</div>
+          <div class="sticker sticker-2yr" role="listitem" title="2nd Year">2ND<br>YEAR</div>
+          <div class="sticker sticker-3yr" role="listitem" title="3rd Year">3RD<br>YEAR</div>
+          <div class="sticker sticker-4yr" role="listitem" title="4th Year">4TH<br>YEAR</div>
+        </div>
+
+        <span class="sticker-showcase-label">Identity stickers — About &amp; Type categories</span>
+        <div class="sticker-grid">
+          <div class="sticker-solo sticker-creative">CREA&shy;TIVE</div>
+          <div class="sticker-solo sticker-designer">DESI&shy;GNER</div>
+          <div class="sticker-solo sticker-dev">DEVEL&shy;OPER</div>
+          <div class="sticker-solo sticker-ambi">AMBI&shy;VERT</div>
+        </div>
+      </div>
+
+      <p class="detail" style="margin-top:20px;">Designing the sticker roll required thinking through the full selection UX — how stickers stack, how a user knows which category they're browsing, and how the 1-per-category constraint is communicated without frustrating the flow. The blob shapes were iterated several times to find a silhouette that read as "sticker" without competing with the badge content underneath.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Development &amp; Deployment</h2>
+      <p class="lead">I co-led the technical development and deployment of FigBadge using Figma MCP and Claude — moving the project from wireframes to a working, live experience.</p>
+      <p class="detail">The workflow combined Figma's MCP server (which exposes design context directly to an AI agent) with Claude as the implementation layer. This let us iterate rapidly: design a component in Figma, pass its context to Claude via MCP, generate the corresponding code, and review it — all within a single session. No context-switching between tools, no manual spec hand-off.</p>
+      <p class="detail">The sticker roll component was built and refined in this loop. Figma MCP gave Claude precise node dimensions, colors, and layout constraints directly from the design file, resulting in implementation that matched the spec without guesswork.</p>
+      <div class="tech-stack">
+        <span class="tech-tag highlight">Figma MCP</span>
+        <span class="tech-tag highlight">Claude</span>
+        <span class="tech-tag">Figma</span>
+        <span class="tech-tag">FigJam</span>
+        <span class="tech-tag">HTML · CSS · JS</span>
+        <span class="tech-tag">Figma Make (planned)</span>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>Scan Your Badge</h2>
+      <p class="lead">For students physically at FigBuild anchor campuses, we designed a parallel path that bridges IRL badges into the digital experience.</p>
+      <p class="detail">A camera API scans the physical FigBadge, removes the white background, and uses AI to replicate the badge's visual contents — mapping handwriting, stickers, and colour choices to their digital equivalents in the canvas. FigmaMake processes the scan in real time. The tagline on screen: <em>"Watch FigmaMake translate your designs in real time."</em></p>
+      <p class="detail">This path means no student is excluded from the digital activation just because their school isn't a remote participant — the experience meets them where they are.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>The Cohort</h2>
+      <p class="lead">The final step transforms individual badges into a shared, living gallery — a cohort of everyone who participated in FigBuild 2026.</p>
+      <p class="detail">Rather than a traditional CMS, the cohort pulls from the official <strong>#figbuild2026</strong> hashtag to dynamically surface badges shared to LinkedIn and Instagram. Social participation becomes the database. The gallery grows as students post.</p>
+      <p class="detail">What the cohort is: a filterable feed of badges tagged #figbuild2026. What it isn't: a place to upload — the act of sharing publicly is the contribution.</p>
+      <p class="callout">"Turning social participation into a shared, evolving space."</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Future Plans</h2>
+      <p class="lead">The next phase blends motion, design, and Figma's own tools to push the experience further — bringing the digital badge to life.</p>
+      <p class="detail"><strong>Sticker animations.</strong> Each sticker category will have its own motion identity — the year stickers bounce, the personality stickers wobble. Applying a sticker becomes a small moment of delight, not just a selection.</p>
+      <p class="detail"><strong>Lanyard animation.</strong> The cord and badge will swing and settle on load, reinforcing the physical object metaphor that makes the digital badge feel tangible.</p>
+      <p class="detail"><strong>Platform migration.</strong> Moving from wireframes into Figma Sites for hosting and Figma Make for interaction development — keeping the entire stack inside Figma's ecosystem.</p>
+      <div class="next" style="margin-top:28px;">
+        <div>
+          <strong>See another project?</strong><br/>
+          More work below ↓
+        </div>
+        <a href="index.html#work" aria-label="Back to Work grid">← Back to Work</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            heroObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.35 });
+      heroObserver.observe(heroContent);
+    }
+  </script>
+</body>
+</html>

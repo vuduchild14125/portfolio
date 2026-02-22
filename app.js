@@ -1,7 +1,7 @@
 (() => {
-  const { Engine, Render, Runner, Composite, Bodies, Body, World, Mouse, MouseConstraint, Events } = Matter;
+  const { Engine, Render, Runner, Composite, Bodies, Body, World, Events } = Matter;
 
-  function computeScale(){ const base=0.92,w=innerWidth,h=innerHeight,k=Math.min(w/1440,h/900);return Math.max(0.60,Math.min(0.95,base*(0.9+0.6*k))); }
+  function computeScale(){ const base=0.92,w=innerWidth,h=innerHeight,k=Math.min(w/1440,h/900);return Math.max(0.60,Math.min(0.95,base*(0.9+0.6*k)))*0.5; }
   let SCALE=computeScale();
 
   const FLOOR_THICK=80;
@@ -92,7 +92,7 @@
   }
 
   function brandmarkRowBaseline(xCenter, baselineY, scale=SCALE, staticBodies=false){
-    const order=['L','A','J','O'], gap=36;
+    const order=['L','A','J','O'], gap=10;
     const widths={
       L:spriteDims.L.w*scale,
       A:spriteDims.A.w*scale,
@@ -120,27 +120,27 @@
   let initialBodies=brandmarkRowBaseline(center.x, center.y, SCALE, true);
   World.add(engine.world, initialBodies);
 
-  // === Draggable ===
-  const mouse = Mouse.create(render.canvas);
-  mouse.pixelRatio = render.options.pixelRatio || (devicePixelRatio || 1);
-  const mc = MouseConstraint.create(engine, {
-    mouse,
-    constraint: {
-      stiffness: 0.9,
-      angularStiffness: 1.0,
-      damping: 0.15,
-      render: { visible: false }
+  // === Cursor repulsion ===
+  const mousePos = { x: -9999, y: -9999 };
+  window.addEventListener('mousemove', e => { mousePos.x = e.clientX; mousePos.y = e.clientY; }, { passive: true });
+  render.canvas.addEventListener('wheel', () => {}, { passive: true });
+
+  const REPEL_RADIUS = 160;
+  const REPEL_STRENGTH = 0.014;
+  Events.on(engine, 'beforeUpdate', () => {
+    if (!started) return;
+    const bodies = Composite.allBodies(engine.world).filter(b => !b.isStatic);
+    for (const body of bodies) {
+      const dx = body.position.x - mousePos.x;
+      const dy = body.position.y - mousePos.y;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < REPEL_RADIUS * REPEL_RADIUS && distSq > 1) {
+        const dist = Math.sqrt(distSq);
+        const force = REPEL_STRENGTH * body.mass * (1 - dist / REPEL_RADIUS);
+        Body.applyForce(body, body.position, { x: (dx / dist) * force, y: (dy / dist) * force });
+      }
     }
   });
-  World.add(engine.world, mc);
-  render.mouse = mouse;
-
-  // Allow page scroll on wheel/trackpad over canvas
-  if (mouse.element && mouse.mousewheel) {
-    mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
-    mouse.element.removeEventListener('wheel', mouse.mousewheel);
-  }
-  render.canvas.addEventListener('wheel', () => {}, { passive: true });
 
   /* ========= Helper Bubbles ========= */
   const cursorHint = document.getElementById('cursorHint');
@@ -224,18 +224,6 @@
     }, 160);
   }
 
-  Matter.Events.on(mc, "startdrag", () => { 
-    canvas.style.touchAction = "none"; 
-    hideDragHint(); 
-  });
-  Matter.Events.on(mc, "enddrag",   () => { canvas.style.touchAction = "pan-y"; });
-
-  Matter.Events.on(mc, "enddrag", e => {
-    if (e.body) {
-      const v = e.body.velocity;
-      Body.setVelocity(e.body, { x: v.x * 1.25, y: v.y * 1.25 });
-    }
-  });
 
   // Spawner
   const kinds=['L','A','J','O']; let kindIdx=0;
