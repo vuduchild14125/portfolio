@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FigBadge — FigBuild 2026 Digital Activation • LAJO</title>
+  <title>FigBuild Badges — FigBuild 2026 Digital Activation • LAJO</title>
 
   <link rel="stylesheet" href="https://use.typekit.net/amk3cxx.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap">
 
   <style>
     :root{
@@ -19,7 +20,7 @@
       --fig-purple: #9747ff;
       --fig-lime: #bfffb0;
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box; cursor:url('assets/cursor.png'), auto;}
     html,body{height:100%}
     html{scroll-behavior:smooth}
     body{
@@ -60,8 +61,7 @@
     .case-hero{
       position:relative;
       min-height:100vh;
-      padding-top:calc(var(--nav-h) + 12vh);
-      padding-bottom:12vh;
+      padding-top:calc(var(--nav-h) + 8vh);
       overflow:hidden;
       isolation:isolate;
       color:#fff;
@@ -120,8 +120,18 @@
       position:relative; z-index:2;
       opacity:0; transform:translateY(18px);
       transition:opacity 700ms ease, transform 700ms ease;
+      width:100%;
     }
     .hero-content.is-visible{ opacity:1; transform:translateY(0); }
+    .hero-video{
+      width:100%;
+      margin-top:48px;
+    }
+    .hero-video video{
+      width:100%;
+      height:auto;
+      display:block;
+    }
 
     /* ====== CONTENT ====== */
     .case-content{ padding:6vh 20px 16vh; }
@@ -144,7 +154,7 @@
         column-gap:40px; align-items:start;
       }
       .case-section > *:not(h2){ grid-column:2; }
-      .case-section h2{ grid-column:1; margin-top:4px; }
+      .case-section h2{ grid-column:1; margin-top:4px; position:sticky; top:calc(var(--nav-h) + 24px); }
     }
     .case-section .lead{
       margin:0 0 14px;
@@ -264,6 +274,86 @@
       box-shadow: 0 10px 24px rgba(0,0,0,.45);
     }
 
+    /* ====== ACTUAL STICKER ROLL WIDGET ====== */
+    .roll-widget-outer {
+      position: relative;
+      display: inline-block;
+      margin: 4px 0 28px;
+      cursor: pointer;
+    }
+    .roll-bg-backing {
+      position: absolute;
+      background: white;
+      height: 50px;
+      border-top-right-radius: 16px;
+      top: 35px;
+      width: 64px;
+      right: 0;
+      pointer-events: none;
+    }
+    .roll-paper {
+      position: relative;
+      background: white;
+      height: 80px;
+      overflow: hidden;
+      border-top-right-radius: 20px;
+      width: 64px;
+    }
+    .roll-paper.is-expanding {
+      animation: pf-roll-expand 0.8s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    .roll-paper.is-collapsing {
+      animation: pf-roll-collapse 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
+    }
+    .roll-paper.is-open { width: 328px; }
+    @keyframes pf-roll-expand {
+      from { width: 64px; } to { width: 328px; }
+    }
+    @keyframes pf-roll-collapse {
+      from { width: 328px; } to { width: 64px; }
+    }
+    .roll-strip {
+      position: absolute;
+      left: 8px; top: 2px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      width: 900px;
+    }
+    .roll-chip {
+      width: 52px; height: 52px;
+      border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 8px;
+      text-align: center; line-height: 1.2;
+      text-transform: uppercase; letter-spacing: .05em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,.25);
+      transition: transform 200ms cubic-bezier(.34,1.56,.64,1), box-shadow 200ms ease;
+      user-select: none; cursor: pointer;
+      position: relative;
+    }
+    .roll-chip:hover {
+      transform: translateY(-14px) rotate(6deg) scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,.45);
+      z-index: 10;
+    }
+    .spool-cylinder {
+      position: absolute; right: 0; top: 76px;
+      width: 64px; height: 16px; pointer-events: none;
+    }
+    .spool-inner-ellipse {
+      position: absolute; right: 8px; top: 78px;
+      width: 48px; height: 11px; pointer-events: none;
+    }
+    .spool-highlight {
+      position: absolute; right: 15px; top: 3px;
+      width: 5px; height: 76px;
+      mix-blend-mode: overlay; pointer-events: none;
+    }
+
     /* ====== TECH BLOCK ====== */
     .tech-stack{
       display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;
@@ -292,10 +382,11 @@
       font-size:14px; line-height:1.5;
     }
     .cat-tag{
-      font-weight:800; font-size:11px; text-transform:uppercase;
-      letter-spacing:.08em; white-space:nowrap;
-      padding:3px 8px; border-radius:5px;
-      background:#111; color:#fff;
+      font-family:'Fragment Mono', monospace;
+      font-weight:400; font-size:13px;
+      white-space:nowrap;
+      padding:4px 10px; border-radius:5px;
+      background:#4d49fc; color:#fff;
     }
 
     .next{
@@ -309,16 +400,38 @@
     }
     .next a:hover{ background:#eee; }
     .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+    .badge-cta{
+      display:block; margin-top:28px;
+      padding:20px 24px;
+      background:#4d49fc; border-radius:12px;
+      text-decoration:none;
+      transition:transform 200ms ease, box-shadow 200ms ease;
+    }
+    .badge-cta:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 32px rgba(77,73,252,.35);
+    }
+    .badge-cta:active{
+      transform:translateY(0);
+    }
+    .badge-cta span{
+      display:block;
+      font-family:'Fragment Mono', monospace;
+      font-weight:400; font-style:normal;
+      font-size:clamp(16px, 2.5vw, 24px);
+      line-height:1.15; color:#fff;
+    }
   </style>
 </head>
 <body>
 
   <nav class="nav" aria-label="Primary">
     <a href="index.html" class="brand-mini">
-      <img src="L.png" alt="L" />
-      <img src="brandtriangle.png" alt="A" />
-      <img src="J.png" alt="J" />
-      <img src="brandcircle.png" alt="O" />
+      <img src="assets/L.png" alt="L" />
+      <img src="assets/brandtriangle.png" alt="A" />
+      <img src="assets/J.png" alt="J" />
+      <img src="assets/brandcircle.png" alt="O" />
     </a>
     <div class="nav-center">
       <a href="index.html#work">Work</a>
@@ -331,15 +444,22 @@
   </nav>
 
   <header class="case-hero">
-    <div class="wrap hero-content">
-      <span class="kicker">FigBuild 2026 · Digital Activation</span>
-      <h1>FigBadge</h1>
-      <p class="lede">A digital badge customization experience for FigBuild 2026 — letting students anywhere in the world build, personalize, and share a FigBadge that expresses who they are and what they bring to the Figma community.</p>
-      <div class="meta" role="list">
-        <span class="chip" role="listitem"><b>Team</b> Lasya, Troy, Abby, Charlotte · @figmaatrit</span>
-        <span class="chip" role="listitem"><b>Role</b> Design + Development + Deployment</span>
-        <span class="chip" role="listitem"><b>Tools</b> Figma · Figma MCP · Claude · FigJam</span>
-        <span class="chip" role="listitem"><b>Artifact</b> Shareable 9:16 + 3:4 JPEG</span>
+    <div class="hero-content">
+      <div class="wrap">
+        <span class="kicker">FigBuild 2026 · Digital Activation</span>
+        <h1>FigBuild Badge</h1>
+        <p class="lede">A digital badge customization experience for FigBuild 2026 — letting students anywhere in the world build, personalize, and share a FigBuild Badge that expresses who they are and what they bring to the Figma community.</p>
+        <div class="meta" role="list">
+          <span class="chip" role="listitem"><b>Team</b> Lasya, Abby, Troy, Charlotte · @figmaatrit</span>
+          <span class="chip" role="listitem"><b>Role</b> Development Lead</span>
+          <span class="chip" role="listitem"><b>Tools</b> Figma · Figma MCP · Claude</span>
+          <span class="chip" role="listitem"><b>Timeline</b> 1 week</span>
+        </div>
+      </div>
+      <div class="hero-video">
+        <video autoplay muted loop playsinline>
+          <source src="assets/figbuildbadgesdemo.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
   </header>
@@ -348,8 +468,8 @@
 
     <section class="case-section">
       <h2>Overview</h2>
-      <p class="lead">FigBadge is a digital, asynchronous space where FigBuild 2026 participants can create and customize their own conference badge — no anchor school required.</p>
-      <p class="detail">Inspired by Troy's Figma Flowers project, the team wanted to channel the same energy into something rooted in Figma's core value: <strong>building community.</strong> The result is a tool that lets anyone, anywhere, with any discipline, make something personal and share it.</p>
+      <p class="lead">FigBuild Badge is a digital, asynchronous space where FigBuild 2026 participants can create and customize their own conference badge — no anchor school required.</p>
+      <p class="detail">After finding out our school couldn't host FigBuild because it coincided with our school's spring break, the team wanted to channel the same energy into something rooted in Figma's core value: <strong>building community.</strong> The result is a tool that lets anyone, anywhere, with any discipline, make something personal and share it.</p>
       <p class="detail">Students who physically attend FigBuild can also scan their IRL badge for a parallel digital experience, bridging the on-site and remote audience into one shared artifact.</p>
       <p class="callout">"Connect Figma's community — give everyone a fun launch point for FigBuild 2026."</p>
     </section>
@@ -357,110 +477,107 @@
     <section class="case-section">
       <h2>User Flow</h2>
       <p class="lead">The experience is intentionally streamlined — low barrier to entry, maximum throughput across three main sections.</p>
-      <div class="flow">
-        <div class="flow-step">
-          <div class="flow-label">Section 1</div>
-          <div class="flow-box">Start Screen</div>
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step">
-          <div class="flow-label">Section 2</div>
-          <div class="flow-box">Create / Upload</div>
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step">
-          <div class="flow-label"></div>
-          <div class="flow-box">Canvas</div>
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step">
-          <div class="flow-label">Section 3</div>
-          <div class="flow-box">Share Graphic</div>
-        </div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step">
-          <div class="flow-label">Output</div>
-          <div class="flow-box alt">3:4 · 9:16</div>
-        </div>
-      </div>
+      <img src="assets/userflow.png" alt="FigBadge user flow diagram" style="width:100%;height:auto;display:block;margin-top:18px;border-radius:8px;">
+      <br />
       <p class="detail">The Upload path runs through an image scan — reviewing the contents of an IRL badge to pre-populate the canvas. The Create path drops the user directly into the modular canvas to build from scratch. Both paths converge at the Share step where the badge is exported as a LinkedIn grid post or an Instagram story.</p>
+
+      <p class="detail">During production, we had to remove the Scan feature due to the incredibly quick turnaround time. So the final user flow looks more like this:</p>
+      <img src="assets/userflow2.png" alt="FigBadge user flow diagram" style="width:100%;height:auto;display:block;margin-top:18px;border-radius:8px;"></p>
     </section>
 
     <section class="case-section">
       <h2>The Canvas</h2>
       <p class="lead">The core interaction is a modular, bento-box workspace where students personalize their badge across four categories: background, border, stickers, and cord.</p>
       <ul class="category-list">
-        <li><span class="cat-tag">Background</span> 3 patterns built from FigBuild's main brand colors — Swirly, Creative, Playful</li>
-        <li><span class="cat-tag">Border</span> 4 options referencing Figma's stroke styles — None, Dashed, Figgy, Solid</li>
-        <li><span class="cat-tag">Stickers</span> 1 per category limit across Type, Zone, About, Goals, and FigBuild sticker sets</li>
-        <li><span class="cat-tag">Cord</span> 3–4 lanyard colours tied to FigBuild's final brand concepts</li>
-        <li><span class="cat-tag">Draw</span> A freehand tool for signing your name or adding a personal mark directly on the badge</li>
+        <li><span class="cat-tag">Background</span> 3 patterns — Swirly, Creative, Playful</li>
+        <li><span class="cat-tag">Border</span> 4 options — None, Dashed, Figgy, Solid</li>
+        <li><span class="cat-tag">Stickers</span> 1 per category across Type, Zone, About, Goals, and FigBuild sets</li>
+        <li><span class="cat-tag">Cord</span> 3–4 lanyard colours tied to FigBuild's brand concepts</li>
+        <li><span class="cat-tag">Draw</span> Freehand tool for signing your name or leaving a personal mark</li>
       </ul>
+      <figure style="margin:32px 0 0;">
+        <div style="display:grid;grid-template-columns:1fr;gap:16px;">
+          <img src="assets/2—FigBadge Canvas.png" alt="FigBadge Canvas wireframe" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--hair);">
+          <img src="assets/3—Confirm and Share — Updated.png" alt="FigBadge Confirm and Share wireframe" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--hair);">
+        </div>
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Initial wireframes</figcaption>
+      </figure>
     </section>
 
     <section class="case-section">
       <h2>The Sticker Roll</h2>
-      <p class="lead">The sticker system was my primary design contribution — a set of blob-shaped, peelable stickers organized into themed rolls, built to feel tactile and playful inside the digital canvas.</p>
-      <p class="detail">The year stickers (1st–4th Year) became the anchor of the roll concept. Each sticker is a distinct color so a student can find their year instantly — and the stacked-roll format makes the selection feel like reaching for a real sticker sheet.</p>
-      <p class="detail">The full sticker library spans five categories: <strong>Type</strong> (Creative, Developer, Designer), <strong>Zone</strong>, <strong>About</strong> (pronouns, personality traits like Ambivert), <strong>Goals</strong>, and <strong>FigBuild</strong> event stickers. Each category has its own roll. One sticker per category can be applied to the badge, keeping the composition clean while still expressive.</p>
+      <p class="lead">The sticker system was my primary design contribution — a set of FigBuild sticker categorized into rolls, built to feel tactile and playful inside the digital canvas.</p>
+      <p class="detail">When we were initially brainstorming for the project, this idea was one of the first things I came up with. Each sticker is a distinct color and design and the roll format makes the selection feel like reaching for a real Figma sticker.</p>
+      <p class="detail">The full sticker library spans five categories: <strong>Year</strong> (1st, 2nd, 3rd, 4th), <strong>Time</strong> (PST, EST, IST, etc.), <strong>Pronouns</strong> (he/him, she/her, they/them, etc.), <strong>About</strong> (Introvert, Extrovert, Ambivert), <strong>Goals</strong> (Here 4 Fun, Here 2 Win), and <strong>Role</strong> (Designer, Developer, Creative). Each category has its own roll. The core purpose of the stickers is for participants to get to know one another and learn each others skill sets for team building.</p>
 
-      <div class="sticker-showcase" aria-label="Interactive sticker roll preview">
-        <span class="sticker-showcase-label">Year sticker roll — hover to peel</span>
-        <div class="sticker-roll-row" role="list">
-          <div class="sticker sticker-1yr" role="listitem" title="1st Year">1ST<br>YEAR</div>
-          <div class="sticker sticker-2yr" role="listitem" title="2nd Year">2ND<br>YEAR</div>
-          <div class="sticker sticker-3yr" role="listitem" title="3rd Year">3RD<br>YEAR</div>
-          <div class="sticker sticker-4yr" role="listitem" title="4th Year">4TH<br>YEAR</div>
-        </div>
+      <figure style="margin:18px 0 0;">
+        <img src="assets/stickersworkspace.png" alt="FigBuild sticker system — all categories" style="width:100%;height:auto;display:block;border-radius:8px;">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Initial sticker roll ideation</figcaption>
+      </figure>
 
-        <span class="sticker-showcase-label">Identity stickers — About &amp; Type categories</span>
-        <div class="sticker-grid">
-          <div class="sticker-solo sticker-creative">CREA&shy;TIVE</div>
-          <div class="sticker-solo sticker-designer">DESI&shy;GNER</div>
-          <div class="sticker-solo sticker-dev">DEVEL&shy;OPER</div>
-          <div class="sticker-solo sticker-ambi">AMBI&shy;VERT</div>
-        </div>
-      </div>
-
-      <p class="detail" style="margin-top:20px;">Designing the sticker roll required thinking through the full selection UX — how stickers stack, how a user knows which category they're browsing, and how the 1-per-category constraint is communicated without frustrating the flow. The blob shapes were iterated several times to find a silhouette that read as "sticker" without competing with the badge content underneath.</p>
+      <p class="detail" style="margin-top:20px;">Designing the sticker roll required thinking through the full selection UX — how stickers stack, how a user knows which category they're browsing, and how the 1-per-category intention is communicated without frustrating the flow.</p>
+      <figure style="margin:18px 0 0;">
+        <video autoplay muted loop playsinline style="width:100%;height:auto;display:block;border-radius:8px;">
+          <source src="assets/initialstickersprototype.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Initial sticker roll prototype</figcaption>
+      </figure>
+      <p class="detail" style="margin-top:20px;">Now that I had the prototype, I could start testing the interaction in code. My first instinct was to build a simple proof-of-concept using Figma Make to create the sticker rolls dynamically. The result was half-baked, but functional enough to validate the concept.</p>
+      <figure style="margin:18px 0 0;">
+        <video autoplay muted loop playsinline style="width:100%;height:auto;display:block;border-radius:8px;">
+          <source src="assets/initialfigmamakeprototype.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Figma make proof of concept.</figcaption>
+      </figure>
+      <p class="detail" style="margin-top:20px;">Things were going smoothly, but I ran into a familiar problem.</p>
+      <figure style="margin:18px 0 0;">
+        <img style="width:100%;height:auto;display:block;border-radius:8px;" src="assets/outofcredits.png" alt="Out of credits">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Uh oh.</figcaption>
+      </figure>
     </section>
 
     <section class="case-section">
-      <h2>Development &amp; Deployment</h2>
-      <p class="lead">I co-led the technical development and deployment of FigBadge using Figma MCP and Claude — moving the project from wireframes to a working, live experience.</p>
-      <p class="detail">The workflow combined Figma's MCP server (which exposes design context directly to an AI agent) with Claude as the implementation layer. This let us iterate rapidly: design a component in Figma, pass its context to Claude via MCP, generate the corresponding code, and review it — all within a single session. No context-switching between tools, no manual spec hand-off.</p>
-      <p class="detail">The sticker roll component was built and refined in this loop. Figma MCP gave Claude precise node dimensions, colors, and layout constraints directly from the design file, resulting in implementation that matched the spec without guesswork.</p>
-      <div class="tech-stack">
-        <span class="tech-tag highlight">Figma MCP</span>
-        <span class="tech-tag highlight">Claude</span>
-        <span class="tech-tag">Figma</span>
-        <span class="tech-tag">FigJam</span>
-        <span class="tech-tag">HTML · CSS · JS</span>
-        <span class="tech-tag">Figma Make (planned)</span>
-      </div>
+      <h2>AI Assisted Production</h2>
+      <p class="lead">With a one-week timeline and no dedicated developers on the team, I turned to Figma MCP and Claude to bridge the gap between design and code — and to test a genuinely new way of building.</p>
+
+      <p class="detail">None of us were especially strong coders. Rather than treat that as a blocker, I saw it as an opportunity to explore a machine-assisted production workflow that could expand what our team was capable of shipping.</p>
+
+      <p class="detail">The workflow centered on Figma MCP, which exposes design context like node dimensions, colors, layout constraints directly to the Claude Code that lived in my terminal. I'd select a component in Figma, pass its context to Claude, review the generated code, correct what was off, and re-prompt. It felt like pair programming: I made the design and architecture decisions, Claude handled the bulk of the implementation, and iteration was key.</p>
+
+      <figure style="margin:18px 0 0;">
+        <img src="assets/figmamcpexample.png" alt="Figma MCP panel showing design context being passed to Claude" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--hair);">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Figma MCP exposes node context directly to Claude — no manual spec hand-off needed.</figcaption>
+      </figure>
+
+      <p class="detail" style="margin-top:20px;">The sticker roll was the hardest component to get right and went through <strong>10+ iteration rounds</strong>. Early outputs had sticker overlap and spacing issues — the layering order was wrong, padding between stickers didn't match the Figma spec, and the expand/collapse animation timing felt mechanical. Each round I'd identify what was off, describe the fix, and let Claude take another pass.</p>
+
+      <figure style="margin:18px 0 0;">
+        <video autoplay muted loop playsinline style="width:100%;height:auto;display:block;border-radius:8px;">
+          <source src="assets/stickerrolliterations.mp4" type="video/mp4">
+        </video>
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">The evolution of the sticker roll across 10+ iterations using Claude and Figma MCP.</figcaption>
+      </figure>
+
+      <p class="detail" style="margin-top:20px;">The moment that sold me on the workflow was the sticker roll animation. Claude generated the interaction where both ends of the roll converge toward the middle, making the whole thing feel dynamic and tactile in a way I wouldn't have thought to code myself. That kind of emergent detail is what makes this workflow exciting to me. It occasionally surprises you with something better.</p>
+
+      <p class="detail">The initial Figma Make output was a TypeScript React app, and I had never worked in React before. Having Claude as a collaborator meant I could navigate an unfamiliar framework without getting stuck on boilerplate or configuration. The final experience was deployed to GitHub Pages.</p>
+
+      <a href="https://axh2451.github.io/figbuildbadgegh/" target="_blank" class="badge-cta">
+        <span>Check out the project here &rarr;</span>
+        <span>tinyurl.com/figbuild2026badges</span>
+      </a>
+    </section>
+    
+    <section class="case-section">
+      <h2>Thank You</h2>
+      <figure style="margin:0;">
+        <img src="assets/teamphoto.jpeg" alt="The FigBuild Badges team — Charlotte, Abby, Troy, and Lasya" style="width:100%;height:auto;display:block;border-radius:8px;">
+      </figure>
+      <p class="detail" style="margin-top:16px;">This project could not have been possible without my friends and fellow Figma Campus Leaders, Charlotte Raith, Abby Hart, and Troy Ramiscal. Their belief in me makes me believe in myself! Love you guys &lt;3</p>
     </section>
 
     <section class="case-section">
-      <h2>Scan Your Badge</h2>
-      <p class="lead">For students physically at FigBuild anchor campuses, we designed a parallel path that bridges IRL badges into the digital experience.</p>
-      <p class="detail">A camera API scans the physical FigBadge, removes the white background, and uses AI to replicate the badge's visual contents — mapping handwriting, stickers, and colour choices to their digital equivalents in the canvas. FigmaMake processes the scan in real time. The tagline on screen: <em>"Watch FigmaMake translate your designs in real time."</em></p>
-      <p class="detail">This path means no student is excluded from the digital activation just because their school isn't a remote participant — the experience meets them where they are.</p>
-    </section>
 
-    <section class="case-section">
-      <h2>The Cohort</h2>
-      <p class="lead">The final step transforms individual badges into a shared, living gallery — a cohort of everyone who participated in FigBuild 2026.</p>
-      <p class="detail">Rather than a traditional CMS, the cohort pulls from the official <strong>#figbuild2026</strong> hashtag to dynamically surface badges shared to LinkedIn and Instagram. Social participation becomes the database. The gallery grows as students post.</p>
-      <p class="detail">What the cohort is: a filterable feed of badges tagged #figbuild2026. What it isn't: a place to upload — the act of sharing publicly is the contribution.</p>
-      <p class="callout">"Turning social participation into a shared, evolving space."</p>
-    </section>
-
-    <section class="case-section">
-      <h2>Future Plans</h2>
-      <p class="lead">The next phase blends motion, design, and Figma's own tools to push the experience further — bringing the digital badge to life.</p>
-      <p class="detail"><strong>Sticker animations.</strong> Each sticker category will have its own motion identity — the year stickers bounce, the personality stickers wobble. Applying a sticker becomes a small moment of delight, not just a selection.</p>
-      <p class="detail"><strong>Lanyard animation.</strong> The cord and badge will swing and settle on load, reinforcing the physical object metaphor that makes the digital badge feel tangible.</p>
-      <p class="detail"><strong>Platform migration.</strong> Moving from wireframes into Figma Sites for hosting and Figma Make for interaction development — keeping the entire stack inside Figma's ecosystem.</p>
       <div class="next" style="margin-top:28px;">
         <div>
           <strong>See another project?</strong><br/>
@@ -484,6 +601,49 @@
         });
       }, { threshold: 0.35 });
       heroObserver.observe(heroContent);
+    }
+
+    function toggleStickerRoll() {
+      const paper = document.getElementById('roll-paper');
+      if (!paper) return;
+      const isOpen = paper.classList.contains('is-open') || paper.classList.contains('is-expanding');
+      if (isOpen) {
+        paper.classList.remove('is-expanding', 'is-open');
+        paper.classList.add('is-collapsing');
+        paper.addEventListener('animationend', function handler() {
+          paper.classList.remove('is-collapsing');
+          paper.removeEventListener('animationend', handler);
+        });
+      } else {
+        paper.classList.remove('is-collapsing');
+        paper.classList.add('is-expanding');
+        paper.addEventListener('animationend', function handler() {
+          paper.classList.remove('is-expanding');
+          paper.classList.add('is-open');
+          paper.removeEventListener('animationend', handler);
+        });
+      }
+    }
+
+    const rollWidget = document.getElementById('roll-widget');
+    if (rollWidget) {
+      const rollObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const paper = document.getElementById('roll-paper');
+            if (paper && !paper.classList.contains('is-open')) {
+              paper.classList.add('is-expanding');
+              paper.addEventListener('animationend', function handler() {
+                paper.classList.remove('is-expanding');
+                paper.classList.add('is-open');
+                paper.removeEventListener('animationend', handler);
+              });
+            }
+            rollObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      rollObserver.observe(rollWidget);
     }
   </script>
 </body>

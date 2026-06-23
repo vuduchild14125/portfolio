@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Indian Elephants — Case Study • LAJO</title>
+  <title>Indian Elephants — Playing Card Design • LAJO</title>
 
   <link rel="stylesheet" href="https://use.typekit.net/amk3cxx.css">
 
@@ -14,9 +14,8 @@
       --pill-grad: linear-gradient(90deg, #ff4fda 0%, #3c86ff 50%, #bffb5a 100%);
       --nav-h:72px;
       --container:1120px;
-      --pane:#fff; --shadow:0 18px 44px rgba(0,0,0,.08);
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box; cursor:url('assets/cursor.png'), auto;}
     html,body{height:100%}
     html{scroll-behavior:smooth}
     body{
@@ -53,51 +52,53 @@
       box-shadow:0 6px 14px rgba(0,0,0,.12);
     }
 
+    /* ====== HERO ====== */
     .case-hero{
       position:relative;
       min-height:100vh;
-      padding-top:calc(var(--nav-h) + 12vh);
-      padding-bottom:12vh;
+      padding-top:calc(var(--nav-h) + 8vh);
       overflow:hidden;
       isolation:isolate;
       color:#fff;
-      background: linear-gradient(135deg, #1b2a1b 0%, #2d4a2d 40%, #3a5c3a 70%, #4a6741 100%);
+      background:#0a0a0a;
     }
     .case-hero::after{
       content:"";
       position:absolute; inset:0;
-      background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.2) 55%, rgba(0,0,0,.35));
-      z-index:1;
+      background:linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,0) 40%, rgba(0,0,0,.5));
+      z-index:1; pointer-events:none;
     }
     .wrap{ width:min(var(--container), 92vw); margin:0 auto; }
 
     .kicker{
       display:inline-flex; gap:10px; align-items:center;
       font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
-      background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.25);
-      color:#f2f2f2; padding:8px 12px; border-radius:999px;
+      background:rgba(255,255,255,.1); color:#ccc;
+      border:1px solid rgba(255,255,255,.15);
+      padding:7px 12px; border-radius:6px;
     }
     .case-hero h1{
-      margin:14px 0 10px;
+      margin:18px 0 10px;
       font-family:"freightdispcmp-pro", serif;
       font-weight:700; font-style:italic;
-      font-size:clamp(44px, 7vw, 92px);
-      line-height:1.02; letter-spacing:.01em;
+      font-size:clamp(52px, 8vw, 108px);
+      line-height:1.0; letter-spacing:.01em;
     }
     .lede{
       margin:18px 0 0;
       font-size:clamp(16px, 2vw, 20px);
-      color:#f2f2f2; line-height:1.65; max-width:68ch;
+      color:#ccc; line-height:1.65; max-width:68ch;
     }
-    .meta{
-      display:flex; flex-wrap:wrap; gap:10px 12px; margin:22px 0 0;
+    .hero-meta{
+      display:flex; flex-wrap:wrap; gap:10px 12px; margin:28px 0 0;
     }
     .chip{
       display:inline-flex; align-items:center; gap:10px;
-      padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.35);
-      font-size:13px; color:#f5f5f5; box-shadow:0 4px 12px rgba(0,0,0,.2);
+      padding:10px 12px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06);
+      font-size:13px; color:#e0e0e0;
     }
-    .chip b{ font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#d5d5d5 }
+    .chip b{ font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#888 }
 
     .hero-content{
       position:relative; z-index:2;
@@ -106,6 +107,17 @@
     }
     .hero-content.is-visible{ opacity:1; transform:translateY(0); }
 
+    .hero-phones{
+      display:flex; gap:12px; justify-content:center;
+      margin-top:48px; flex-wrap:wrap; padding-bottom:4vh;
+    }
+    .hero-phones img{
+      height:clamp(200px, 32vw, 380px);
+      border-radius:16px;
+      box-shadow:0 8px 32px rgba(0,0,0,.5);
+    }
+
+    /* ====== CONTENT ====== */
     .case-content{ padding:6vh 20px 16vh; }
     .case-section{
       width:min(960px, 92vw); margin:0 auto;
@@ -123,34 +135,59 @@
       .case-section{
         display:grid;
         grid-template-columns: minmax(180px, 260px) 1fr;
-        column-gap:32px; align-items:start;
+        column-gap:40px; align-items:start;
       }
       .case-section > *:not(h2){ grid-column:2; }
-      .case-section h2{ grid-column:1; margin-top:4px; }
+      .case-section h2{ grid-column:1; margin-top:4px; position:sticky; top:calc(var(--nav-h) + 24px); }
     }
     .case-section .lead{
       margin:0 0 14px;
       font-size:clamp(16px, 2vw, 20px);
       line-height:1.7; color:#222; max-width:72ch;
     }
-    .detail{ margin:0 0 12px; line-height:1.7; max-width:80ch; }
-    .media-grid{
-      display:grid; gap:18px; grid-template-columns:1fr; margin-top:18px;
-    }
-    @media (min-width:820px){
-      .media-grid{ grid-template-columns: repeat(3, 1fr); }
-    }
-    .media-tile{
-      border:1px solid var(--hair); aspect-ratio:4/3;
-      background:#f7f7f7; overflow:hidden;
-    }
-    .media-tile img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .detail{ margin:0 0 12px; line-height:1.7; max-width:80ch; color:#333; }
     .callout{
       border-left:4px solid #111;
       padding:10px 0 10px 16px;
       font-size:clamp(18px, 2.6vw, 24px);
       line-height:1.5; font-weight:700; margin:18px 0 0;
     }
+
+    .full-img{
+      width:100%; height:auto; display:block; border-radius:8px; margin-top:18px;
+    }
+    .full-img.bordered{ border:1px solid var(--hair); }
+    .full-img.dark-bg{ background:#0a0a0a; padding:16px; }
+
+    .media-row{
+      display:grid; gap:16px; margin-top:18px;
+    }
+    .media-row.cols-2{ grid-template-columns:1fr 1fr; }
+    .media-row.cols-3{ grid-template-columns:1fr 1fr 1fr; }
+    @media (max-width:600px){
+      .media-row.cols-2, .media-row.cols-3{ grid-template-columns:1fr; }
+    }
+    .media-row img{
+      width:100%; height:auto; display:block; border-radius:8px;
+      border:1px solid var(--hair);
+    }
+
+    .phone-grid{
+      display:grid; gap:16px; grid-template-columns:repeat(2, 1fr); margin-top:18px;
+    }
+    @media (min-width:700px){
+      .phone-grid{ grid-template-columns: repeat(4, 1fr); }
+    }
+    .phone-wrap{ text-align:center; }
+    .phone-wrap img{
+      width:100%; height:auto; display:block;
+      border-radius:12px; border:1px solid var(--hair);
+    }
+    .phone-label{
+      font-size:13px; font-weight:600; color:#666;
+      margin-top:8px;
+    }
+
     .next{
       display:flex; align-items:center; justify-content:space-between; gap:16px;
       padding:18px; border:1px solid var(--hair); background:#fff;
@@ -168,10 +205,10 @@
 
   <nav class="nav" aria-label="Primary">
     <a href="index.html" class="brand-mini">
-      <img src="L.png" alt="L" />
-      <img src="brandtriangle.png" alt="A" />
-      <img src="J.png" alt="J" />
-      <img src="brandcircle.png" alt="O" />
+      <img src="assets/L.png" alt="L" />
+      <img src="assets/brandtriangle.png" alt="A" />
+      <img src="assets/J.png" alt="J" />
+      <img src="assets/brandcircle.png" alt="O" />
     </a>
     <div class="nav-center">
       <a href="index.html#work">Work</a>
@@ -184,71 +221,138 @@
   </nav>
 
   <header class="case-hero">
-    <div class="wrap hero-content">
-      <span class="kicker">Case Study</span>
-      <h1>Indian Elephants</h1>
-      <p class="lede">A conservation storytelling project and visual system built to shift perception — making the urgency of elephant conservation feel personal, immediate, and impossible to ignore.</p>
-      <div class="meta" role="list">
-        <span class="chip" role="listitem"><b>Role</b> Visual Design + Editorial</span>
-        <span class="chip" role="listitem"><b>Tools</b> Figma · Illustrator · InDesign</span>
-        <span class="chip" role="listitem"><b>Type</b> Conservation Campaign, Visual System</span>
+    <div class="hero-content">
+      <div class="wrap">
+        <span class="kicker">NMDE 203 &middot; Interactive Design II</span>
+        <h1>Indian Elephants</h1>
+        <p class="lede">A custom playing card deck inspired by the Indian Elephant &mdash; featuring illustrated face cards, micro-animations on delete, and a fully prototyped card management interface in Figma.</p>
+        <div class="hero-meta" role="list">
+          <span class="chip" role="listitem"><b>Role</b> Illustration &middot; Interaction Design &middot; Prototyping</span>
+          <span class="chip" role="listitem"><b>Tools</b> Figma &middot; Illustrator</span>
+          <span class="chip" role="listitem"><b>Course</b> Professor Mike Minerva &middot; RIT</span>
+          <span class="chip" role="listitem"><b>Timeline</b> Spring 2023</span>
+        </div>
+      </div>
+      <div class="hero-phones">
+        <img src="assets/elephants/screen-main-all.png" alt="Main view showing all cards fanned out">
+        <img src="assets/elephants/screen-view-one.png" alt="Single card view showing Jack of clubs">
+        <img src="assets/elephants/screen-add.png" alt="Add card screen showing King of hearts">
+        <img src="assets/elephants/screen-delete.png" alt="Delete card screen with confirmation">
       </div>
     </div>
   </header>
 
   <main class="case-content">
+
     <section class="case-section">
       <h2>Overview</h2>
-      <p class="lead">This project builds a visual identity and storytelling framework for Indian elephant conservation — translating complex ecological data into a design language that moves people to care and act.</p>
-      <p class="detail">The system spans editorial layouts, data visualisation, and campaign materials, unified by a visual voice that balances urgency with beauty.</p>
+      <p class="lead">A playing card system built around the Indian Elephant, with each face card featuring a unique illustrated character and custom micro-animations triggered during interaction.</p>
+      <p class="detail">The project explored illustration, card hierarchy, Figma prototyping, and interaction design. The final deck includes three face cards (Queen, Jack, King), two number cards (5 of clubs, 3 of hearts), and an Ace &mdash; each with a distinct visual identity rooted in Indian elephant imagery.</p>
+      <p class="callout">"Each face card has a unique elephant &mdash; and each one has its own micro-animation when deleted."</p>
     </section>
 
     <section class="case-section">
-      <h2>The Problem</h2>
-      <p class="lead">Conservation campaigns often feel distant — dense with statistics and light on emotional resonance. The challenge was to close that gap.</p>
-      <p class="detail">People understand that elephants are endangered. They don't always feel it. The design had to bridge the knowing and the feeling.</p>
-      <p class="callout">"Make the data feel like a life, not a number."</p>
+      <h2>Card Designs</h2>
+      <p class="lead">The full deck spans six cards across three suits. Face cards feature illustrated elephants in mirrored compositions, while number cards and the Ace use geometric suit symbols.</p>
+      <p class="detail">The cards exist in two states: <strong>stationary</strong> (resting in the hand) and <strong>delete</strong> (triggered when removed). When deleting face cards, a unique micro-animation plays for each card. The Queen's flower closes, the Jack's hatchet comes down, and the King's turban is lifted as his sword moves down.</p>
     </section>
 
     <section class="case-section">
-      <h2>Visual System</h2>
-      <p class="lead">The system uses earthy, deep tones drawn from the Indian landscape — forest greens, warm ochres, and the deep grey of elephant skin — to root the campaign in place and specificity.</p>
-      <p class="detail"><strong>Typography.</strong> Serif display for emotional weight, sans-serif utility for data legibility. <strong>Illustration.</strong> Bold, flat forms that are distinctive at scale. <strong>Data design.</strong> Charts and infographics that prioritise feeling over precision.</p>
-      <div class="media-grid">
-        <div class="media-tile"></div>
-        <div class="media-tile"></div>
-        <div class="media-tile"></div>
+      <h2>Sketches &amp; Iterations</h2>
+      <p class="lead">The concept evolved from a multi-animal system to a focused exploration of the Indian Elephant across all face cards.</p>
+      <p class="detail">Initially, my concept was to create a different animal for each face card, each one inspired by the native animals of India. As I continued to ideate, I realized that it would be a better concept to just focus on the Indian Elephant.</p>
+      <figure style="margin:18px 0 0;">
+        <img src="assets/elephants/elephant-sketch.png" alt="Initial elephant pencil sketch" class="full-img bordered" style="max-width:400px;">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Initial pencil sketch exploring the elephant concept.</figcaption>
+      </figure>
+      <p class="detail" style="margin-top:20px;">I began with very ornate and detailed illustrations of my elephant face cards. These served as the main inspiration and sketch for the more simplified version.</p>
+      <div class="media-row cols-2">
+        <img src="assets/elephants/ornate-elephants-1.png" alt="Ornate elephant illustration, detailed colored version 1">
+        <img src="assets/elephants/ornate-elephants-2.png" alt="Ornate elephant illustration, detailed colored version 2">
       </div>
     </section>
 
     <section class="case-section">
-      <h2>Storytelling</h2>
-      <p class="lead">Each editorial spread follows a single elephant's life — range, family, threats, and survival — building empathy through specificity rather than abstraction.</p>
-      <p class="detail">The narrative arc moves from wonder to threat to possibility, ending on a note of agency rather than despair.</p>
-      <div class="media-grid">
-        <div class="media-tile"></div>
-        <div class="media-tile"></div>
-        <div class="media-tile"></div>
+      <h2>Digital Iterations</h2>
+      <p class="lead">The elephant illustration went through three major digital iterations, progressively refining form, color, and ornamentation.</p>
+      <figure style="margin:18px 0 0;">
+        <img src="assets/elephants/iterations-all.png" alt="Three iterations of the elephant illustration side by side" class="full-img dark-bg">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Left to right: basic elephant, scale and color experimentation, head decoration added.</figcaption>
+      </figure>
+      <p class="detail" style="margin-top:20px;"><strong>Iteration 1</strong> &mdash; Basic elephant. A simplified geometric form establishing the core silhouette.</p>
+      <p class="detail"><strong>Iteration 2</strong> &mdash; Experimented with scale, positioning, and color. Introduced the mirrored composition and suit-specific palettes (blue for clubs/diamonds, pink for hearts).</p>
+      <p class="detail"><strong>Iteration 3</strong> &mdash; Added a head decoration element, giving each elephant a distinct personality and cultural reference.</p>
+      <figure style="margin:18px 0 0;">
+        <img src="assets/elephants/iteration-3-detail.png" alt="Final iteration detail with head decoration" class="full-img dark-bg" style="max-width:360px;">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">Detail of the final elephant with ornamental headdress.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Final Designs</h2>
+      <p class="lead">The final card set refined alignment for a stacked UI and gave each face card a distinct elephant character.</p>
+      <p class="detail"><strong>Initial version:</strong> I used the same elephant design for each face card. The hierarchy of the number cards was also off.</p>
+      <p class="detail"><strong>Final version:</strong> I changed the alignment of my cards to support a stacked UI. I also changed my elephants so each face card is different &mdash; the Queen, Jack, and King each have unique poses, accessories, and color palettes.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Main Screens</h2>
+      <p class="lead">The prototype features four core interaction states: viewing all cards, inspecting a single card, adding a card, and deleting a card.</p>
+      <div class="phone-grid">
+        <div class="phone-wrap">
+          <img src="assets/elephants/screen-main-all.png" alt="Main view showing all cards fanned out">
+          <p class="phone-label">Main View All</p>
+        </div>
+        <div class="phone-wrap">
+          <img src="assets/elephants/screen-view-one.png" alt="Single card expanded view">
+          <p class="phone-label">View One</p>
+        </div>
+        <div class="phone-wrap">
+          <img src="assets/elephants/screen-add.png" alt="Adding a new card to the hand">
+          <p class="phone-label">Add</p>
+        </div>
+        <div class="phone-wrap">
+          <img src="assets/elephants/screen-delete.png" alt="Deleting a card with pink overlay">
+          <p class="phone-label">Delete</p>
+        </div>
+      </div>
+      <p class="detail" style="margin-top:24px;"><strong>Max Cards Affordance:</strong> The add button does not appear until the card count goes below 6, as an affordance &mdash; preventing the user from pressing it and getting an error.</p>
+      <p class="detail"><strong>Min Cards Messaging:</strong> When you try to delete the last card, there's a jiggle effect accompanied by an error message.</p>
+      <div class="media-row cols-2" style="margin-top:18px;">
+        <img src="assets/elephants/screen-max-cards.png" alt="Maximum cards state" style="border-radius:12px;">
+        <img src="assets/elephants/screen-min-cards.png" alt="Minimum cards state with error message" style="border-radius:12px;">
       </div>
     </section>
 
     <section class="case-section">
-      <h2>Outcome</h2>
-      <p class="lead">A complete visual system and editorial framework ready for deployment across print, digital, and campaign contexts.</p>
-      <p class="detail">The project demonstrates how conservation design can lead with beauty and emotion without sacrificing the rigour of the data beneath it.</p>
+      <h2>Reflection</h2>
+      <p class="lead">This project taught me how prototyping in Figma works and let me explore gestures, interaction triggers, and component-based design at scale.</p>
+      <p class="detail">I learned how to use <strong>auto-layout</strong> to create a visually appealing motion effect. After using <strong>swipe</strong> interactions in my first few iterations, I decided to use <strong>long press</strong> instead to add variation in the gestures and keep the user engaged.</p>
+      <p class="detail">I explored using <strong>components</strong> for buttons, cards, and anything which changes states in the prototype. This helped me quickly make sweeping edits and create multiple <strong>variants</strong> without painstakingly editing each frame.</p>
+      <p class="detail">To achieve the hand of cards effect, I used auto layout and <strong>absolute positioning</strong> to hold the cards together and seamlessly transition into even spacing for the swiping module. I wanted to <strong>group</strong> all my UI elements at the bottom of the screen so they would be <strong>easy for the user</strong> to press when holding the phone in one hand.</p>
+      <p class="detail">I demoed each iteration on Figma Mirror so I could test how <strong>ergonomic</strong> everything was. I wanted to experiment with <strong>affordances</strong>, so the add button doesn't appear until a card is removed, preventing the user from ever having to waste time pressing it and getting an error overlay.</p>
+      <p class="detail">After critique from Mike, I changed the card count button to a more squared shape, as the prior version looked more like a toggle icon. I also changed the color of the bottom buttons to create more contrast when they lay on top of the cards.</p>
     </section>
 
     <section class="case-section">
-      <h2>Next Steps</h2>
-      <p class="lead">Expanding the system into interactive digital formats — data-driven scrollytelling and AR experiences that bring the elephants' world into the reader's space.</p>
-      <div class="next" style="margin-top:22px;">
+      <h2>Prototyping</h2>
+      <p class="lead">The full interactive prototype was built in Figma, with complex noodle connections mapping every state and gesture across the card management flow.</p>
+      <figure style="margin:18px 0 0;">
+        <img src="assets/elephants/prototype-noodles.png" alt="Figma prototype connections showing the full interaction flow" class="full-img bordered">
+        <figcaption style="margin-top:10px;font-size:13px;color:#888;">The full prototype noodle map in Figma.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section">
+      <div class="next" style="margin-top:28px;">
         <div>
           <strong>See another project?</strong><br/>
-          More work below ↓
+          More work below &darr;
         </div>
-        <a href="index.html#work" aria-label="Back to Work grid">← Back to Work</a>
+        <a href="index.html#work" aria-label="Back to Work grid">&larr; Back to Work</a>
       </div>
     </section>
+
   </main>
 
   <script>

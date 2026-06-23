@@ -67,7 +67,7 @@
   });
 
   // Pieces
-  const tex={ L:'L.png', J:'J.png', O:'brandcircle.png', A:'brandtriangle.png' };
+  const tex={ L:'assets/L.png', J:'assets/J.png', O:'assets/brandcircle.png', A:'assets/brandtriangle.png' };
   const spriteDims = {
     L: { w: 240, h: 219 },
     A: { w: 245, h: 224 },

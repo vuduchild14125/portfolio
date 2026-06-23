@@ -7,19 +7,20 @@
 
   <!-- Adobe Fonts project -->
   <link rel="stylesheet" href="https://use.typekit.net/amk3cxx.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles/styles.css" />
 </head>
 <body class="prestart">
 
   <!-- NAV -->
   <nav class="nav">
     <a href="index.html" class="brand-mini">
-      <img src="L.png" alt="L" />
-      <img src="brandtriangle.png" alt="A" />
-      <img src="J.png" alt="J" />
-      <img src="brandcircle.png" alt="O" />
+      <img src="assets/L.png" alt="L" />
+      <img src="assets/brandtriangle.png" alt="A" />
+      <img src="assets/J.png" alt="J" />
+      <img src="assets/brandcircle.png" alt="O" />
     </a>
 
     <div class="nav-center">
@@ -36,8 +37,20 @@
   <!-- HERO -->
   <section class="hero" aria-hidden="true">
     <div class="hero-inner">
-      <h1>Hi! My name is Lasya and I love Jalapeño Chips!</h1>
-      <p>Take a look at my work below :)</p>
+      <div class="hero-name">
+        <span class="name-first">Lasya</span>
+        <span class="name-last">Josyula</span>
+      </div>
+      <div class="hero-right">
+        <p class="hero-sub">A designer who builds, and a developer who designs :P</p>
+        <div class="hero-currently">
+          <p class="currently-label">Currently...</p>
+          <p>Campus Leader @ Figma for Edu</p>
+          <p>Multimedia Designer @ RIT Finance and Administration</p>
+          <p>Graphic Designer @ RIT Residence Life</p>
+          <p>Graduating May 2026 and looking for full time roles!</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -57,15 +70,15 @@
     <div class="grid">
 
       <a class="card" href="figma-brand-activation.html" aria-label="Open: Figma Brand Activation case study">
-        <div class="thumb"></div>
+        <div class="thumb"><video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="assets/figbuildbadgesdemo.mp4" type="video/mp4"></video></div>
         <div class="meta">
-          <h3>FigBadge</h3>
+          <h3>FigBuild Badges</h3>
           <p>FigBuild 2026 digital activation + sticker system.</p>
         </div>
       </a>
 
       <a class="card" href="oracle.html" aria-label="Open: The Oracle case study">
-        <div class="thumb"></div>
+        <div class="thumb"><video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="assets/oraclereel.mp4" type="video/mp4"></video></div>
         <div class="meta">
           <h3>The Oracle</h3>
           <p>Brand identity + interactive launch page.</p>
@@ -73,15 +86,15 @@
       </a>
 
       <a class="card" href="indian-elephants.html" aria-label="Open: Indian Elephants case study">
-        <div class="thumb"></div>
+        <div class="thumb"><video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"><source src="assets/elephantswalkthrough.mp4" type="video/mp4"></video></div>
         <div class="meta">
           <h3>Indian Elephants</h3>
-          <p>Conservation storytelling and visual system.</p>
+          <p>Illustrated playing card deck + Figma prototype.</p>
         </div>
       </a>
 
-      <a class="card" href="connecticut-mobile-id.html" aria-label="Open: Connecticut Mobile ID case study">
-        <div class="thumb"></div>
+      <a class="card coming-soon" href="connecticut-mobile-id.html" aria-label="Open: Connecticut Mobile ID case study">
+        <div class="thumb"><div class="uc-banner"><div class="uc-track"><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span><span>UNDER CONSTRUCTION</span></div></div></div>
         <div class="meta">
           <h3>Connecticut Mobile ID</h3>
           <p>Mobile identification experience and rollout.</p>
@@ -96,5 +109,6 @@
 
   <!-- App -->
   <script src="app.js"></script>
+
 </body>
 </html>

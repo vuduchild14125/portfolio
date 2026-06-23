@@ -18,7 +18,7 @@
       --container:1120px;
       --pane:#fff; --shadow:0 18px 44px rgba(0,0,0,.08);
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box; cursor:url('assets/cursor.png'), auto;}
     html,body{height:100%}
     html{scroll-behavior:smooth}
     body{
@@ -61,24 +61,19 @@
     .case-hero{
       position:relative;
       min-height:100vh;
-      padding-top:calc(var(--nav-h) + 12vh);
+      padding-top:calc(var(--nav-h) + 8vh);
       padding-bottom:12vh;
       overflow:hidden;
       isolation:isolate;
       color:#fff;
-    }
-    .case-hero::after{
-      content:"";
-      position:absolute; inset:0;
-      background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35) 55%, rgba(0,0,0,.2));
-      z-index:1;
+      background:#0f0f0f;
     }
     .wrap{ width:min(var(--container), 92vw); margin:0 auto; }
 
     .kicker{
       display:inline-flex; gap:10px; align-items:center;
       font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
-      color:#555; background:#f6f7f9; border:1px solid var(--hair);
+      color:#f2f2f2; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
       padding:8px 12px; border-radius:999px;
     }
     .case-hero h1{
@@ -91,7 +86,7 @@
     .lede{
       margin:18px 0 0;
       font-size:clamp(16px, 2vw, 20px);
-      color:#f2f2f2; line-height:1.65; max-width:68ch;
+      color:#ccc; line-height:1.65; max-width:68ch;
     }
 
     /* Meta chips */
@@ -100,19 +95,19 @@
     }
     .chip{
       display:inline-flex; align-items:center; gap:10px;
-      padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.35);
-      font-size:13px; color:#f5f5f5; box-shadow:0 4px 12px rgba(0,0,0,.2);
+      padding:10px 12px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06);
+      font-size:13px; color:#e0e0e0;
     }
-    .chip b{ font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#d5d5d5 }
+    .chip b{ font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#888 }
 
-    /* ===== Hero Video ===== */
+    /* ===== Hero Video — sits below the text, not as background ===== */
     .hero-video{
-      position:absolute;
-      inset:0;
-      z-index:0;
+      width:100%;
+      margin-top:48px;
     }
     .hero-video video{
-      width:100%; height:100%; object-fit:cover; display:block;
+      width:100%; height:auto; display:block;
     }
     .hero-content{
       position:relative;
@@ -120,15 +115,11 @@
       opacity:0;
       transform:translateY(18px);
       transition:opacity 700ms ease, transform 700ms ease;
+      width:100%;
     }
     .hero-content.is-visible{
       opacity:1;
       transform:translateY(0);
-    }
-    .hero-content .kicker{
-      background:rgba(0,0,0,.4);
-      border-color:rgba(255,255,255,.25);
-      color:#f2f2f2;
     }
 
     /* ===== Case Content ===== */
@@ -158,7 +149,7 @@
         align-items:start;
       }
       .case-section > *:not(h2){ grid-column:2; }
-      .case-section h2{ grid-column:1; margin-top:4px; }
+      .case-section h2{ grid-column:1; margin-top:4px; position:sticky; top:calc(var(--nav-h) + 24px); }
     }
     .case-section .lead{
       margin:0 0 14px;
@@ -186,6 +177,32 @@
       overflow:hidden;
     }
     .media-tile img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .media-tile.dark{ background:#0f0f0f; border-color:#0f0f0f; }
+    .media-tile.contain img{ object-fit:contain; }
+    .media-band{
+      margin-top:18px;
+      border:1px solid var(--hair);
+      background:#0f0f0f;
+      overflow:hidden;
+    }
+    .media-band img{ width:100%; height:auto; display:block; }
+    .media-band.light{ background:#fff; }
+    .spec-table{
+      display:grid; grid-template-columns: max-content 1fr; gap:10px 22px;
+      margin:18px 0 0; font-size:14px; line-height:1.5;
+      max-width:520px;
+    }
+    .spec-table dt{ font-weight:800; color:#111; text-transform:uppercase; font-size:12px; letter-spacing:.06em; padding-top:2px; }
+    .spec-table dd{ margin:0; color:#333; }
+    .element-list{
+      list-style:none; padding:0; margin:14px 0 0;
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .element-list li{
+      padding:6px 12px; border-radius:999px;
+      background:#f6f7f9; border:1px solid var(--hair);
+      font-size:13px; font-weight:600;
+    }
     .callout{
       border-left:4px solid #111;
       padding:10px 0 10px 16px;
@@ -217,10 +234,10 @@
   <!-- NAV -->
   <nav class="nav" aria-label="Primary">
     <a href="index.html" class="brand-mini">
-      <img src="L.png" alt="L" />
-      <img src="brandtriangle.png" alt="A" />
-      <img src="J.png" alt="J" />
-      <img src="brandcircle.png" alt="O" />
+      <img src="assets/L.png" alt="L" />
+      <img src="assets/brandtriangle.png" alt="A" />
+      <img src="assets/J.png" alt="J" />
+      <img src="assets/brandcircle.png" alt="O" />
     </a>
 
     <div class="nav-center">
@@ -236,27 +253,22 @@
 
   <!-- ====== CASE HERO ====== -->
   <header class="case-hero">
-    <div class="hero-video" aria-label="Hero video">
-      <video
-        playsinline
-        controls
-        preload="metadata"
-        poster="oracle/reel-poster.jpg"
-      >
-        <source src="main2.mp4" type="video/mp4" />
-        <source src="oracle/reel.webm" type="video/webm" />
-        Sorry, your browser doesn’t support embedded videos.
-      </video>
-    </div>
-    <div class="wrap hero-content">
-      <span class="kicker">Case Study</span>
-      <h1>The Oracle — Digital Fortune Teller Experience</h1>
-      <p class="lede">A speculative interactive system where every fortune is revealed through a living, abstract 3D transformation. Built as a mood-driven, ceremonial micro-experience that blends UI, motion, and generative form.</p>
+    <div class="hero-content">
+      <div class="wrap">
+        <span class="kicker">Case Study</span>
+        <h1>The Oracle — Digital Fortune Teller Experience</h1>
+        <p class="lede">A speculative interactive system where every fortune is revealed through a living, abstract 3D transformation. Built as a mood-driven, ceremonial micro-experience that blends UI, motion, and generative form.</p>
 
-      <div class="meta" role="list">
-        <span class="chip" role="listitem"><b>Role</b> Visual / Motion / Experience Design</span>
-        <span class="chip" role="listitem"><b>Tools</b> Figma · Spline · Cinema 4D · After Effects</span>
-        <span class="chip" role="listitem"><b>Type</b> Prototype, Speculative Experience</span>
+        <div class="meta" role="list">
+          <span class="chip" role="listitem"><b>Role</b> Visual / Motion / Experience Design</span>
+          <span class="chip" role="listitem"><b>Tools</b> Figma · Spline · Cinema 4D · After Effects</span>
+          <span class="chip" role="listitem"><b>Type</b> Prototype, Speculative Experience</span>
+        </div>
+      </div>
+      <div class="hero-video" aria-label="Hero video">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="assets/oraclereel.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
   </header>
@@ -276,43 +288,89 @@
       <p class="callout">“Anticipation → Choice → Reveal → Reflection.”</p>
     </section>
 
-    <section id="system" class="case-section">
-      <h2>System Breakdown</h2>
-      <p class="lead">The system is built around four moments: invitation, selection, transformation, and reflection. Each moment is intentionally sparse to keep focus on the reveal.</p>
-      <p class="detail"><strong>Device & character.</strong> Establishes a slightly arcane tone. <strong>Intro & category screens.</strong> Light guidance that builds suspense. <strong>3D visual response.</strong> Each fortune maps to a distinct motion identity—the animation is the message.</p>
-      <div class="media-grid">
-        <div class="media-tile"><img src="oracle/device.png" alt="Pentagon device and character mark" /></div>
-        <div class="media-tile"><img src="oracle/sitemap.png" alt="Sitemap showing screen relationships" /></div>
-        <div class="media-tile"><img src="oracle/prototype.png" alt="Prototype flow with states and transitions" /></div>
+    <section id="device" class="case-section">
+      <h2>Device &amp; Character</h2>
+      <p class="lead">The Oracle lives in a small handheld pentagon — a tactile object you hold, press, and turn to receive a reading. The hardware vocabulary borrows from the Magic 8 Ball, the Nintendo Switch, and a charcoal jewelry box: familiar enough to invite play, strange enough to feel ceremonial.</p>
+      <p class="detail">The character behind the device is simple: <em>The Oracle is a sentient being who advises mankind.</em> Two top buttons handle navigation and selection; everything else happens on-screen.</p>
+      <dl class="spec-table">
+        <dt>Dimensions</dt><dd>3 × 3 inches</dd>
+        <dt>Screen</dt><dd>448 × 427 px</dd>
+        <dt>Controls</dt><dd>2 top buttons (select + on)</dd>
+        <dt>Inspiration</dt><dd>Magic 8 Ball · Nintendo Switch · Charcoal Box</dd>
+        <dt>Character</dt><dd>The Oracle is a sentient being who advises mankind.</dd>
+      </dl>
+      <div class="media-band">
+        <img src="assets/oracle/device.png" alt="Device specifications alongside the pentagon-shaped Oracle device with select and on buttons labeled" />
       </div>
     </section>
 
-    <section id="visuals" class="case-section">
-      <h2>Visual Language</h2>
-      <p class="lead">Form exploration focused on organic abstraction, hypnotic motion, and contrast between readings. Each visual is designed to feel alive but legible.</p>
-      <p class="detail">The palette leans on inky blacks and luminous highlights, keeping attention on silhouette and movement rather than literal iconography.</p>
-      <div class="media-grid">
-        <div class="media-tile"><img src="oracle/vis-1.jpg" alt="Abstract visualization style 1" /></div>
-        <div class="media-tile"><img src="oracle/vis-2.jpg" alt="Abstract visualization style 2" /></div>
-        <div class="media-tile"><img src="oracle/vis-3.jpg" alt="Abstract visualization style 3" /></div>
+    <section id="sitemap" class="case-section">
+      <h2>Site Map</h2>
+      <p class="lead">The product fans out from a single entry point into five elemental paths. Each path resolves the same way — a reading, then quit — so the structure stays legible no matter which element a user picks.</p>
+      <p class="detail">Off → Intro → Start branches into the five elements; each element carries its own base state, animation, and reading. A persistent Quit returns the device to rest.</p>
+      <div class="media-band light">
+        <img src="assets/oracle/sitemap.png" alt="Site map diagram: Off, Intro, Start, and Quit nodes with five elemental branches (Heart, Sun, Moon, Crystal Ball, Star) each leading to a base state and reading" />
       </div>
     </section>
 
-    <section id="flow" class="case-section">
-      <h2>Interaction Flow</h2>
-      <p class="lead">The interaction narrows toward a single moment of reveal. Minimal UI, strong pacing, and a clear end state give space for interpretation.</p>
-      <p class="detail">Micro-interactions are subtle: gentle pulses, delayed transitions, and soft audio cues (planned) keep the experience grounded and ceremonial.</p>
-      <div class="media-grid">
-        <div class="media-tile"><img src="oracle/user-flow.png" alt="User flow diagram showing anticipation, choice, reveal, reflection" /></div>
-        <div class="media-tile"><img src="oracle/hero-slide.jpg" alt="Overview slides showing device, intro screens, and visual variations" /></div>
-        <div class="media-tile"><img src="oracle/vis-4.jpg" alt="Abstract visualization style 4" /></div>
+    <section id="intro" class="case-section">
+      <h2>Intro Screens</h2>
+      <p class="lead">Pressing the on button plays an intro video that introduces The Oracle as a presence, not a product. The navigation menu only appears once the video resolves — anticipation is part of the ritual.</p>
+      <p class="detail">From the menu the user chooses one of five elements: Moon, Sun, Crystal Ball, Heart, or Star. Each has its own intro screen with a short matter — <em>matters of intuition, matters of clarity, matters of guidance, matters of the heart, matters of destiny.</em></p>
+      <ul class="element-list" aria-label="Elements">
+        <li>Moon · Intuition</li>
+        <li>Sun · Clarity</li>
+        <li>Crystal Ball · Guidance</li>
+        <li>Heart · The Heart</li>
+        <li>Star · Destiny</li>
+      </ul>
+      <div class="media-band">
+        <img src="assets/oracle/intro-flow.png" alt="Two pentagon screens: first showing The Oracle title over a base form, second showing the element selection menu" />
+      </div>
+      <div class="media-band" style="margin-top:14px;">
+        <img src="assets/oracle/intro-screens.png" alt="Five element intro screens side-by-side: Moon, Sun, Crystal Ball, Heart, and Star, each labeled with its matter" />
       </div>
     </section>
 
-    <section id="iteration" class="case-section">
-      <h2>Iteration & Refinement</h2>
-      <p class="lead">Early explorations were too literal and read like icons. I pivoted to silhouettes with softer lighting and slower “breathing” motion to invite interpretation.</p>
-      <p class="detail">Balancing clarity and mystique required dialing back on-screen text and letting cadence carry meaning—ramp-in, dwell, soften-out.</p>
+    <section id="userflow" class="case-section">
+      <h2>User Flow</h2>
+      <p class="lead">The flow narrows toward a single moment of reveal. Minimal UI, strong pacing, and a clear end state give space for interpretation.</p>
+      <p class="detail">Anticipation builds through the intro and selection screens; the reveal is a slow, breathing 3D transformation; quit returns the device to its waiting state — ready to be picked up again.</p>
+      <div class="media-band light">
+        <img src="assets/oracle/user-flow.png" alt="Annotated user flow showing on, intro, selection, five elemental responses, and quit" />
+      </div>
+    </section>
+
+    <section id="responses" class="case-section">
+      <h2>Possible Responses &amp; Visuals</h2>
+      <p class="lead">Each element resolves to one of two visual options — ten total readings. The animation <em>is</em> the message: a unique 3D form blooms inside the pentagon, holds, and softens out.</p>
+      <p class="detail">Two options per element keep readings feeling personal without becoming literal. Forms range from soft floral silhouettes to spiked star bursts, each tuned for its element's tone.</p>
+      <div class="media-band">
+        <img src="assets/oracle/responses-1.png" alt="Option 1 visual responses for Heart, Moon, Sun, Crystal Ball, and Star elements" />
+      </div>
+      <div class="media-band" style="margin-top:14px;">
+        <img src="assets/oracle/responses-2.png" alt="Option 2 visual responses for Heart, Moon, Sun, Crystal Ball, and Star elements" />
+      </div>
+    </section>
+
+    <section id="gallery" class="case-section">
+      <h2>Visuals Gallery</h2>
+      <p class="lead">Form exploration focused on organic abstraction, hypnotic motion, and contrast between readings. Each visual is designed to feel alive but legible against the device's inky pentagon.</p>
+      <p class="detail">The palette leans on luminous highlights against black so attention falls on silhouette and movement, not literal iconography.</p>
+      <div class="media-band">
+        <img src="assets/oracle/visuals-gallery.png" alt="Grid of 3D bloom and burst forms in pink, blue, yellow, orange, and white — the full library of Oracle response visuals" />
+      </div>
+    </section>
+
+    <section id="process" class="case-section">
+      <h2>Process Work</h2>
+      <p class="lead">The device, character, and response language came out of sketching, motion tests in After Effects, and 3D form exploration in Cinema 4D. The pentagon was the anchor — everything else grew around it.</p>
+      <p class="detail">A second prototype iteration tightened the connections between intro, navigation, and each element's base state, so the flow could be tested end-to-end before committing to final motion.</p>
+      <div class="media-grid">
+        <div class="media-tile dark contain"><img src="assets/oracle/process-work.png" alt="Process work: sketches, After Effects timeline, Cinema 4D viewport, and early pentagon render states" /></div>
+        <div class="media-tile dark contain"><img src="assets/oracle/prototype.png" alt="Figma prototype map for iteration 2 showing navigation wiring across element states" /></div>
+        <div class="media-tile dark contain"><img src="assets/oracle/intro-flow.png" alt="Two intro flow frames showing the on-press video and the navigation menu reveal" /></div>
+      </div>
     </section>
 
     <section id="outcome" class="case-section">
